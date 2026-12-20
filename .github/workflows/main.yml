@@ -102,7 +102,7 @@ jobs:
       - name: Detect Angular project directory
         id: frontend_dir
         run: |
-          for dir in "." "frontend" "frontend-angular" "client" "web"; do
+          for dir in "." "renthouseappsignals" "frontend-angular" "client" "web"; do
             if [ -f "$dir/angular.json" ]; then
               echo "path=$dir" >> "$GITHUB_OUTPUT"
               echo "Using Angular directory: $dir"
