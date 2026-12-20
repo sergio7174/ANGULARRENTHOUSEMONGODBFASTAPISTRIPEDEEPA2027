@@ -1,0 +1,42 @@
+services:
+  backend:
+    build:
+      context: ./backendPythonDjangoFA
+      dockerfile: Dockerfile
+    container_name: rentahouse-backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - path: ./backendPythonDjangoFA/.env
+        required: false
+    environment:
+      APP_ENV: production
+      PORT: "5000"
+      MONGO_URI: mongodb://host.docker.internal:27017
+      MONGO_DB_NAME: houserenting
+      CLIENT_URL: http://localhost:4200
+      FRONTEND_URL: http://localhost:4200
+    volumes:
+      - fastapi_uploads:/app/uploads
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:5000
+    container_name: rentahouse-frontend
+    ports:
+      - "4200:4200"
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_API_URL: http://localhost:5000
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  fastapi_uploads:

@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+motor
+pymongo
+python-multipart
+bcrypt
+PyJWT
+stripe
+python-dotenv
+pydantic
+langchain-core
+langchain_openai
+langgraph
